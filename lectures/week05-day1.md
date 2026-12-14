@@ -30,6 +30,16 @@ By the end of this session students can:
 | 10 | In-class diagnosis, wrap-up, and Lab 3 preview |
 | **90** | **Total** |
 
+## Instructor Notes: Mathematical Qualifications
+
+*Supplementary guidance for student questions; not additional scheduled lecture material.*
+
+**Ill-conditioning versus strict Hadamard ill-posedness.** On a fixed finite-dimensional image space, an invertible linear operator has a continuous inverse. In particular, the deliberate Week 4, Day 2 example with motion-blur length $L=15$ and DFT length $N=256$ has no exact spectral zeros because $\gcd(15,256)=1$. The ideal finite circular inverse is therefore well-posed in Hadamard's strict sense on the full array space, but may be poorly conditioned. For circular convolution, the inverse operator's Euclidean norm is $1/\min_k|H[k]|$, and the condition number is $\max_k|H[k]|/\min_k|H[k]|$. Distinguish large finite amplification from an unbounded inverse; neither algebraic invertibility nor continuity guarantees recovery to useful accuracy with noisy or quantized observations. Quantization or other subsequent operations can also destroy injectivity of the composite observation model.
+
+**Spectral zeros and function spaces.** The statements about exact zeros and non-uniqueness in the lecture apply directly to finite circular DFT models when an actual DFT bin has zero transfer value. For continuous convolution on $L^2(\mathbb R^2)$ with an integrable PSF, Plancherel's theorem instead gives injectivity precisely when $H$ is nonzero almost everywhere. Indeed, $H F=0$ almost everywhere then implies $F=0$ almost everywhere; if the zero set has positive measure, a nonzero square-integrable spectrum supported there gives a null-space element. Zeros on a set of measure zero need not imply non-uniqueness. For an injective operator of this form, the inverse on its range is bounded precisely when $\operatorname{ess\,inf}_{\boldsymbol{\nu}}|H(\boldsymbol{\nu})|>0$. The continuous Gaussian has essential infimum zero, so its inverse on the range is unbounded even though the operator is injective. Arbitrarily small observation perturbations in suitable weakly transmitted frequency bands can therefore produce order-one reconstruction errors; this is not a claim that every nonzero perturbation does so.
+
+**Caution:** Specify the space of admissible images and observations, the norm, and the boundary convention before making claims about uniqueness or stability. Interpret the lecture's shorthand about spectral zeros and unstable inversion, including the exercise answers, in the corresponding model. Avoid conflating a poorly conditioned finite inverse with a discontinuous infinite-dimensional inverse, or an exact inverse with evidentiary reliability.
+
 ## Content Notes
 
 ### 1. Recap and motivating question (5 min)
