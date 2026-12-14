@@ -49,6 +49,8 @@ By the end of this session students can:
 5. *"Blur by a bigger kernel always has more zeros."* A Gaussian has *no* exact zeros but decays extremely fast; a box has regularly spaced exact zeros. Both are bad to invert, for different reasons.
 6. *"Real images are continuous so blur is only a small effect near edges."* Convolution is defined for any bounded $f$; a jump becomes a smooth ramp of width about the PSF size.
 
+**If students ask about the 15-sample motion-blur demo:** The choice of $L=15$ on a $256\times256$ grid is deliberate. Since $\gcd(15,256)=1$, none of the nonzero DFT bins coincides with a zero of the box filter's continuous frequency response. Thus the ideal finite circular blur is algebraically invertible, even though frequencies near the zeros are strongly attenuated and inversion can be unreliable in the presence of noise or quantization. Emphasize the distinction between exact non-injectivity, numerical recoverability, and evidentiary reliability; an invertible blur followed by quantization need not be invertible as a composite observation operator. Reserve the detailed stability analysis for Week 5.
+
 ## Content Notes
 
 ### 1. Recap (5 min)
